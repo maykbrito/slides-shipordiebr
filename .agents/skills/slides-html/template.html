@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Título da palestra</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+/* === BRAND: the only CSS block to change === */
+/* @font-face{font-family:"Your Font";src:url(fonts/your-font.woff2) format("woff2")} */
+:root{--bg:#f4efe4;--panel:#fffaf0;--line:#cfc5b0;--ink:#1c2321;--soft:#5c6460;--gold:#b3401f;--mint:#1f6b57;--red:#a3213a;--on-accent:#fffaf0;
+--font:Georgia,serif;--font-accent:ui-monospace,monospace;
+--step-big:var(--ease);--step-ico:var(--ease)} /* smooth; use steps(5,end) and steps(4,end) for a pixel brand */
+.stars .art{background:radial-gradient(circle at 85% 110%,#e6b89c,transparent 55%)}
+.title .art,.end .art{background:radial-gradient(circle at 90% 60%,#e08e5f,transparent 48%)}
+.ico{border-radius:50%;background:var(--c,var(--gold))} /* swap for your icons */
+/* === ENGINE: sizes, layouts, motion. Same in every deck === */
+:root{--title-size:clamp(2.1rem,min(7vw,12.4vh),8.4rem);--h2-size:clamp(1.5rem,min(4.8vw,8.6vh),5.8rem);--h3-size:clamp(1.05rem,min(2.6vw,4.6vh),3.1rem);
+--body-size:clamp(.9rem,min(2.15vw,3.8vh),2.6rem);--small-size:clamp(.8rem,min(1.55vw,2.75vh),1.85rem);--slide-padding:clamp(1rem,min(5.5vw,8vh),6.5rem);--gap:clamp(.6rem,min(2vw,3.4vh),2.4rem);--ease:cubic-bezier(.2,.7,.2,1)}
+html,body{height:100%;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--body-size);line-height:1.4}
+/* === SLIDES: stacked, one .active at a time === */
+.slide{position:fixed;inset:0;overflow:hidden;background:var(--bg)}
+.slide-content{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;padding:var(--slide-padding);gap:var(--gap)}
+.art{position:absolute;inset:-2%;background-repeat:no-repeat}
+h1{font-size:var(--title-size);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:var(--h2-size);line-height:1.1;letter-spacing:-.025em;text-wrap:balance;max-width:24ch}
+h3{font-size:var(--h3-size);line-height:1.2}
+.k{font-family:var(--font-accent);font-size:var(--small-size);letter-spacing:.1em;color:var(--gold)}
+.soft{color:var(--soft)}.gold{color:var(--gold)}.mint{color:var(--mint)}.red{color:var(--red)}
+.small{font-size:var(--small-size)}
+p{max-width:46ch;text-wrap:pretty}
+.cols{display:grid;gap:var(--gap);grid-template-columns:repeat(var(--n,2),1fr)}
+/* pixel panels: stepped corners like the event buttons */
+.px{background:var(--panel);padding:var(--gap);display:flex;flex-direction:column;gap:calc(var(--gap)*.45);box-shadow:inset 0 0 0 clamp(2px,.2vw,4px) var(--c,var(--line));
+clip-path:polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px))}
+.big{font-family:var(--font-accent);font-size:clamp(3rem,min(13vw,24vh),15rem);line-height:.85;color:var(--gold)}
+blockquote{font-size:var(--h2-size);line-height:1.16;letter-spacing:-.02em;font-weight:500;max-width:27ch;text-wrap:balance}
+ul,ol{list-style:none;display:flex;flex-direction:column;gap:calc(var(--gap)*.45)}
+li{display:flex;gap:.6em;align-items:baseline}li::before{content:"";flex:none;width:.42em;height:.42em;background:var(--c,var(--gold))}
+ol{counter-reset:n}ol li{counter-increment:n}ol li::before{content:counter(n);background:none;width:1.2em;height:auto;font-family:var(--font-accent);color:var(--c,var(--gold))}
+.ico{width:clamp(48px,min(8vw,14vh),150px);aspect-ratio:1;flex:none}
+.live{align-self:flex-start;font-family:var(--font-accent);font-size:var(--small-size);background:var(--gold);color:var(--on-accent);padding:.4em .8em}
+.shot{width:100%;max-height:68vh;object-fit:cover;object-position:top;box-shadow:0 0 0 4px var(--line)}
+.steps{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:clamp(4px,.5vw,10px)}
+.steps>div{background:var(--panel);border-top:clamp(5px,.6vw,12px) solid var(--c,var(--gold));padding:calc(var(--gap)*.6);display:flex;flex-direction:column;gap:.4em}
+.prompt{font-size:clamp(.8rem,min(1.6vw,2.85vh),1.9rem);line-height:1.45}.prompt p{max-width:none}.prompt b{color:var(--gold);font-weight:500}
+button.copy{align-self:flex-start;font:700 var(--small-size) var(--font);background:var(--gold);color:var(--on-accent);border:0;padding:.7em 1.2em;cursor:pointer;box-shadow:inset 0 -4px 0 #0003}
+button.copy:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.title .slide-content{max-width:60vw}.end .slide-content{max-width:52vw}.title h1{max-width:9ch}.logo{width:clamp(130px,17vw,330px);max-height:none}
+/* === MOTION === */
+/* 1. slides cross-fade */
+.ready .slide{opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s linear .5s}
+.ready .slide.active{opacity:1;visibility:visible;transition:opacity .5s var(--ease),visibility 0s}
+/* 2. each block rises in reading order; the script sets .r and --d */
+.r{opacity:0;transform:translate3d(0,clamp(12px,1.5vw,28px),0)}
+.slide.active .r{opacity:1;transform:none;transition:opacity .6s var(--ease) var(--d,0ms),transform .7s var(--ease) var(--d,0ms)}
+/* 3. going back is quicker */
+[data-dir="-1"] .slide.active .r{transition-duration:.35s,.4s;transition-delay:calc(var(--d,0ms)*.4)}
+/* 4. pixel things move in steps, never smoothly */
+.ready .slide.active .big{animation:pop .5s var(--step-big) calc(var(--d,0ms) + 260ms) both;transform-origin:left bottom}
+.ready .slide.active .ico{animation:hop .5s var(--step-ico) calc(var(--d,0ms) + 220ms) both}
+button.copy.done{animation:pop .36s var(--step-ico)}
+/* 5. the art breathes, slowly */
+.stars.active .art{animation:breathe 18s ease-in-out infinite alternate}
+.title.active .art,.end.active .art{animation:drift 9s ease-in-out infinite alternate}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.08)}100%{transform:none}}
+@keyframes hop{0%{transform:translateY(16px)}60%{transform:translateY(-8px)}100%{transform:none}}
+@keyframes breathe{to{transform:scale(1.035)}}
+@keyframes drift{to{transform:translate3d(-10px,-14px,0)}}
+@media(prefers-reduced-motion:reduce){.r{transform:none}.slide.active .r{transition:opacity .2s linear}.ready .slide,.ready .slide.active{transition:none}.ready .slide.active .big,.ready .slide.active .ico,.slide.active .art,button.copy.done{animation:none}}
+#bar{position:fixed;left:0;bottom:0;height:5px;background:var(--gold);z-index:9;transition:width .4s var(--ease)}#nav{position:fixed;right:1rem;bottom:.7rem;display:flex;align-items:center;font:400 var(--small-size) var(--font-accent);color:var(--soft);z-index:9}#nav button{font:inherit;color:inherit;background:none;border:0;padding:.5em .7em;cursor:pointer}#nav button:hover{color:var(--gold)}#nav button:focus-visible{outline:2px solid var(--mint)}
+@media(max-width:700px){.title .art,.end .art{background-size:100% 100%,100% 100%,200% auto,auto}.cols,.steps{grid-template-columns:1fr}.title .slide-content,.end .slide-content{max-width:100%}}
+</style>
+</head>
+<body>
+<!-- One comment per layout. Copy the ones you need, delete the rest. -->
+<!-- title --><section class="slide title"><div class="art"></div><div class="slide-content"><h1>Título da palestra</h1><p>Uma linha de apoio<br><span class="gold">Seu nome</span></p></div></section>
+
+<!-- big numbers --><section class="slide stars"><div class="art"></div><div class="slide-content"><h2>Dois números que contam a história</h2><div class="cols" style="max-width:85%"><div><div class="big">13</div><p>o que é isso</p></div><div><div class="big">9</div><p>o que é aquilo</p></div></div></div></section>
+
+<!-- quote --><section class="slide stars"><div class="art"></div><div class="slide-content"><p class="k">De onde veio</p><blockquote>“Uma frase real, com a <span class="gold">parte importante</span> em destaque.”</blockquote><p class="soft">Quem disse e quando.</p></div></section>
+
+<!-- text + image: put <img class="shot" src="assets/x.webp" alt="..."> in place of .shot --><section class="slide"><div class="slide-content"><div class="cols" style="grid-template-columns:1fr 1.5fr;align-items:center"><div style="display:flex;flex-direction:column;gap:var(--gap)"><h2>Produto</h2><p>O que a pessoa faz com ele.</p><span class="live">Ao vivo</span></div><div class="shot" style="height:50vh;background:var(--panel)"></div></div></div></section>
+
+<!-- cards: 2 by default, --n:3 for three; --c is the border color --><section class="slide"><div class="slide-content"><h2>Três coisas lado a lado</h2><div class="cols" style="--n:3"><div class="px" style="--c:var(--gold)"><div class="ico"></div><h3>Primeira</h3><p>Uma frase curta.</p></div><div class="px" style="--c:var(--mint)"><div class="ico"></div><h3>Segunda</h3><p>Uma frase curta.</p></div><div class="px" style="--c:var(--red)"><div class="ico"></div><h3>Terceira</h3><p>Uma frase curta.</p></div></div></div></section>
+
+<!-- steps or timeline: 3 to 5 --><section class="slide"><div class="slide-content"><h2>Como foi</h2><div class="steps" style="--n:4"><div><span class="k">15/04</span><h3>Começo</h3><p class="small">O que aconteceu</p></div><div><span class="k">16/04</span><h3>POC</h3><p class="small">O que aconteceu</p></div><div style="--c:var(--red)"><span class="k red">28/04</span><h3>Problema</h3><p class="small">O que aconteceu</p></div><div style="--c:var(--mint)"><span class="k mint">13/05</span><h3>Saída</h3><p class="small">O que aconteceu</p></div></div></div></section>
+
+<!-- list: ol for order, ul for loose items; up to 4 --><section class="slide"><div class="slide-content"><h2>O que fazer agora</h2><ol><li><span><b>Primeiro passo</b> com o detalhe.</span></li><li><span><b>Segundo passo</b> com o detalhe.</span></li><li><span><b>Terceiro passo</b> com o detalhe.</span></li></ol></div></section>
+
+<!-- text to copy: at most one per deck --><section class="slide"><div class="slide-content"><h2>Copie este pedido</h2><div class="px prompt" id="pedido" style="--c:var(--gold)"><p>Quero criar <b>[o quê]</b> para <b>[quem]</b>.</p><p>Antes de começar, me entreviste: uma pergunta por vez.</p></div><button class="copy" id="copy">Copiar pedido</button></div></section>
+
+<!-- end --><section class="slide end"><div class="art"></div><div class="slide-content"><h1>O que fazer hoje</h1><p>Um pedido só</p><p class="gold">@seuperfil</p></div></section>
+
+<div id="bar"></div><div id="nav"><button id="prev" aria-label="Slide anterior">&lt;</button><span id="num"></span><button id="next" aria-label="Próximo slide">&gt;</button></div>
+<script>
+/* === NAVIGATION: arrows, space, PageUp/PageDown (clicker), Home/End, F for fullscreen, swipe === */
+const S=[...document.querySelectorAll('.slide')],$=id=>document.getElementById(id);let i=-1;
+/* reveal order: every block of the slide; cards, steps and list items enter one by one */
+S.forEach(s=>[...s.querySelector('.slide-content').children].flatMap(e=>e.matches('.cols,.steps,ul,ol')?[...e.children]:[e]).forEach((e,n)=>{e.classList.add('r');e.style.setProperty('--d',120+n*90+'ms')}));
+const go=n=>{n=Math.max(0,Math.min(S.length-1,n));if(n===i)return;document.body.dataset.dir=n>i?1:-1;i=n;
+S.forEach((s,k)=>{s.classList.toggle('active',k===n);s.inert=k!==n});$('bar').style.width=(n+1)/S.length*100+'%';$('num').textContent=(n+1)+'/'+S.length;history.replaceState(null,'','#'+(n+1))};
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey||(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter')))return;const k=e.key;
+if(['ArrowRight','ArrowDown','PageDown',' '].includes(k)){e.preventDefault();go(i+1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();go(i-1)}
+else if(k==='Home')go(0);else if(k==='End')go(S.length-1);else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+let x,y;addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+addEventListener('touchend',e=>{const a=e.changedTouches[0].clientX-x,b=e.changedTouches[0].clientY-y;if(Math.abs(a)>50&&Math.abs(a)>Math.abs(b))go(i+(a<0?1:-1))},{passive:true});
+addEventListener('hashchange',()=>go((parseInt(location.hash.slice(1))||1)-1));
+$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);
+if($('copy'))$('copy').onclick=async e=>{const t=[...document.querySelectorAll('#pedido p')].map(p=>p.textContent).join('\n\n');try{await navigator.clipboard.writeText(t);e.target.textContent='Copiado'}catch{const r=document.createRange();r.selectNodeContents(document.getElementById('pedido'));getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent='Selecionado: use Cmd+C'}e.target.classList.add('done')};
+go((parseInt(location.hash.slice(1))||1)-1);document.documentElement.classList.add('ready');
+</script>
+</body></html>
