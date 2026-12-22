@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sua primeira versão em 2 dias · Mayk Brito · Ship or Die Brasil</title>
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+/* ===========================================
+   VIEWPORT FITTING: MANDATORY BASE STYLES
+   Include this ENTIRE file in every presentation.
+   These styles ensure slides fit exactly in the viewport.
+   =========================================== */
+
+/* 1. Lock html/body to viewport */
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+}
+
+html {
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+}
+
+/* 2. Each slide = exact viewport height */
+.slide {
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh; /* Dynamic viewport height for mobile browsers */
+    overflow: hidden; /* CRITICAL: Prevent ANY overflow */
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+/* 3. Content container with flex for centering */
+.slide-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-height: 100%;
+    overflow: hidden; /* Double-protection against overflow */
+    padding: var(--slide-padding);
+}
+
+/* 4. ALL typography uses clamp() for responsive scaling */
+:root {
+    /* Titles scale from mobile to desktop */
+    --title-size: clamp(1.5rem, 5vw, 4rem);
+    --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+    --h3-size: clamp(1rem, 2.5vw, 1.75rem);
+
+    /* Body text */
+    --body-size: clamp(0.75rem, 1.5vw, 1.125rem);
+    --small-size: clamp(0.65rem, 1vw, 0.875rem);
+
+    /* Spacing scales with viewport */
+    --slide-padding: clamp(1rem, 4vw, 4rem);
+    --content-gap: clamp(0.5rem, 2vw, 2rem);
+    --element-gap: clamp(0.25rem, 1vw, 1rem);
+}
+
+/* 5. Cards/containers use viewport-relative max sizes */
+.card, .container, .content-box {
+    max-width: min(90vw, 1000px);
+    max-height: min(80vh, 700px);
+}
+
+/* 6. Lists auto-scale with viewport */
+.feature-list, .bullet-list {
+    gap: clamp(0.4rem, 1vh, 1rem);
+}
+
+.feature-list li, .bullet-list li {
+    font-size: var(--body-size);
+    line-height: 1.4;
+}
+
+/* 7. Grids adapt to available space */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+    gap: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+/* 8. Images constrained to viewport */
+img, .image-container {
+    max-width: 100%;
+    max-height: min(50vh, 400px);
+    object-fit: contain;
+}
+
+/* ===========================================
+   RESPONSIVE BREAKPOINTS
+   Aggressive scaling for smaller viewports
+   =========================================== */
+
+/* Short viewports (< 700px height) */
+@media (max-height: 700px) {
+    :root {
+        --slide-padding: clamp(0.75rem, 3vw, 2rem);
+        --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+        --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+        --h2-size: clamp(1rem, 3vw, 1.75rem);
+    }
+}
+
+/* Very short viewports (< 600px height) */
+@media (max-height: 600px) {
+    :root {
+        --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+        --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+        --title-size: clamp(1.1rem, 4vw, 2rem);
+        --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+    }
+
+    /* Hide non-essential elements */
+    .nav-dots, .keyboard-hint, .decorative {
+        display: none;
+    }
+}
+
+/* Extremely short (landscape phones, < 500px height) */
+@media (max-height: 500px) {
+    :root {
+        --slide-padding: clamp(0.4rem, 2vw, 1rem);
+        --title-size: clamp(1rem, 3.5vw, 1.5rem);
+        --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+        --body-size: clamp(0.65rem, 1vw, 0.85rem);
+    }
+}
+
+/* Narrow viewports (< 600px width) */
+@media (max-width: 600px) {
+    :root {
+        --title-size: clamp(1.25rem, 7vw, 2.5rem);
+    }
+
+    /* Stack grids vertically */
+    .grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===========================================
+   REDUCED MOTION
+   Respect user preferences
+   =========================================== */
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.2s !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* === THEME: Ship or Die Brasil === */
+:root{--bg:#070920;--panel:#10132f;--line:#3b3f60;--ink:#f8f6ff;--soft:#bfc0dc;--gold:#ffcf4d;--mint:#68e5bd;--red:#ff6a55;
+--title-size:clamp(2.1rem,min(7vw,12.4vh),8.4rem);--h2-size:clamp(1.5rem,min(4.8vw,8.6vh),5.8rem);--h3-size:clamp(1.05rem,min(2.6vw,4.6vh),3.1rem);
+--body-size:clamp(.9rem,min(2.15vw,3.8vh),2.6rem);--small-size:clamp(.8rem,min(1.55vw,2.75vh),1.85rem);--slide-padding:clamp(1rem,min(5.5vw,8vh),6.5rem);--gap:clamp(.6rem,min(2vw,3.4vh),2.4rem)}
+body{background:var(--bg);color:var(--ink);font-family:"Space Grotesk",sans-serif;font-size:var(--body-size);line-height:1.4}
+.slide{background:var(--bg) center/cover no-repeat}
+.slide.stars{background-image:url(assets/horizonte.webp)}
+.slide-content{gap:var(--gap)}
+h1{font-size:var(--title-size);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:var(--h2-size);line-height:1.1;letter-spacing:-.025em;text-wrap:balance;max-width:24ch}
+h3{font-size:var(--h3-size);line-height:1.2}
+.k{font-family:Silkscreen,monospace;font-size:var(--small-size);letter-spacing:.1em;color:var(--gold)}
+.soft{color:var(--soft)}.gold{color:var(--gold)}.mint{color:var(--mint)}.red{color:var(--red)}
+.small{font-size:var(--small-size)}
+p{max-width:46ch;text-wrap:pretty}
+.cols{display:grid;gap:var(--gap);grid-template-columns:repeat(var(--n,2),1fr)}
+/* pixel panels: stepped corners like the event buttons */
+.px{background:var(--panel);padding:var(--gap);display:flex;flex-direction:column;gap:calc(var(--gap)*.45);box-shadow:inset 0 0 0 clamp(2px,.2vw,4px) var(--c,var(--line));
+clip-path:polygon(0 8px,8px 8px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 8px) calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 8px),0 calc(100% - 8px))}
+.big{font-family:Silkscreen,monospace;font-size:clamp(3rem,min(13vw,24vh),15rem);line-height:.85;color:var(--gold)}
+blockquote{font-size:var(--h2-size);line-height:1.16;letter-spacing:-.02em;font-weight:500;max-width:27ch;text-wrap:balance}
+ul,ol{list-style:none;display:flex;flex-direction:column;gap:calc(var(--gap)*.45)}
+li{display:flex;gap:.6em;align-items:baseline}li::before{content:"";flex:none;width:.42em;height:.42em;background:var(--c,var(--gold))}
+ol{counter-reset:n}ol li{counter-increment:n}ol li::before{content:counter(n);background:none;width:1.2em;height:auto;font-family:Silkscreen;color:var(--c,var(--gold))}
+.ico{width:clamp(48px,min(8vw,14vh),150px);aspect-ratio:1;background:url(assets/missoes.webp) var(--x,0) var(--y,0)/300%;image-rendering:pixelated;flex:none;clip-path:inset(2% 9% 2% 2%)}
+.live{align-self:flex-start;font-family:Silkscreen;font-size:var(--small-size);background:var(--gold);color:#221530;padding:.4em .8em}
+.shot{width:100%;max-height:68vh;object-fit:cover;object-position:top;box-shadow:0 0 0 4px var(--line)}
+.steps{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:clamp(4px,.5vw,10px)}
+.steps>div{background:var(--panel);border-top:clamp(5px,.6vw,12px) solid var(--c,var(--gold));padding:calc(var(--gap)*.6);display:flex;flex-direction:column;gap:.4em}
+.prompt{font-size:clamp(.8rem,min(1.6vw,2.85vh),1.9rem);line-height:1.45}.prompt p{max-width:none}.prompt b{color:var(--gold);font-weight:500}
+button.copy{align-self:flex-start;font:700 var(--small-size) "Space Grotesk";background:var(--gold);color:#221530;border:0;padding:.7em 1.2em;cursor:pointer;box-shadow:inset 0 -4px 0 #ffac32}
+button.copy:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.title{background:linear-gradient(90deg,var(--bg) 22%,transparent 52%),linear-gradient(var(--bg),transparent 24%),url(assets/lancamento-inicio.webp) right -4vw bottom/118% auto no-repeat,var(--bg)}
+.end{background:linear-gradient(90deg,var(--bg) 26%,transparent 50%),linear-gradient(var(--bg) 14%,transparent 34%),url(assets/orbita.webp) right bottom/128% auto no-repeat,var(--bg)}
+.title .slide-content{max-width:60vw}.end .slide-content{max-width:52vw}.title h1{max-width:9ch}.logo{width:clamp(130px,17vw,330px);max-height:none}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .45s ease-out,transform .45s ease-out}.slide.visible .reveal{opacity:1;transform:none}
+.reveal:nth-child(2){transition-delay:.08s}.reveal:nth-child(3){transition-delay:.16s}.reveal:nth-child(4){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){.reveal{transition:none!important}}
+#bar{position:fixed;left:0;bottom:0;height:5px;background:var(--gold);z-index:9;transition:width .25s}#num{position:fixed;right:1.2rem;bottom:.8rem;font:400 var(--small-size) Silkscreen;color:var(--soft);z-index:9}
+@media(max-width:700px){.title,.end{background-size:100% 100%,100% 100%,200% auto,auto}.cols,.steps{grid-template-columns:1fr}.title .slide-content,.end .slide-content{max-width:100%}}
+</style>
+</head>
+<body>
+<section class="slide title"><div class="slide-content"><img class="logo reveal" src="assets/titulo.svg" alt="Ship or Die"><h1 class="reveal">Sua primeira versão em 2 dias</h1><p class="reveal">Construindo POC e MVP com IA<br><span class="gold">Mayk Brito</span></p></div></section>
+
+<section class="slide stars"><div class="slide-content"><h2 class="reveal">No segundo dia do projeto eu já tinha</h2><div class="cols reveal" style="max-width:85%"><div><div class="big">13</div><p>aulas prontas</p></div><div><div class="big mint">9</div><p>componentes interativos</p></div></div><h3 class="reveal soft">E uma galera da empresa achando que não ia dar certo...</h3></div></section>
+
+<section class="slide"><div class="slide-content"><div class="cols" style="grid-template-columns:1fr 1.5fr;align-items:center"><div style="display:flex;flex-direction:column;gap:var(--gap)"><h2 class="reveal">FluentIA</h2><p class="reveal">Curso de IA pra quem não é dev. A pessoa lê, mexe e já faz.</p><span class="live reveal">Ao vivo: a plataforma</span></div><img class="shot reveal" src="assets/fluentia.png" alt="Aula do FluentIA sobre tokenização"></div></div></section>
+
+<section class="slide stars"><div class="slide-content"><blockquote class="reveal">“Pessoas estão com <span class="gold">pressa</span>, com <span class="gold">medo</span>, precisam aprender algo <span class="gold">diariamente</span>.”</blockquote><p class="reveal soft">Tá lá na proposta do FluentIA.</p><span class="live reveal">Ao vivo: o plano no Affine</span></div></section>
+
+<section class="slide"><div class="slide-content"><h2 class="reveal">O que eu ouvi dentro da empresa</h2><div class="cols reveal" style="--c:var(--red)"><div class="px"><h3>“Isso não vai vender.”</h3></div><div class="px"><h3>“Aluno não gosta de conteúdo feito com IA.”</h3></div><div class="px"><h3>“Ler não é agradável.”</h3></div><div class="px"><h3>“Foge do nosso foco.”</h3></div></div></div></section>
+
+<section class="slide"><div class="slide-content"><h2 class="reveal">Por que eu continuei mesmo assim</h2><div class="cols reveal"><div class="px" style="--c:var(--mint)"><div class="ico" style="--x:50%;--y:100%"></div><h3 class="mint">Eu já tinha testado</h3><p>Usei esse formato numa mentoria de n8n e a galera gostou MUITO.</p></div><div class="px" style="--c:var(--gold)"><div class="ico" style="--x:0;--y:100%"></div><h3 class="gold">Já tinha gente fazendo</h3><p>Brilliant, uxcel, Google Skills, Anthropic... fui olhar um por um.</p></div></div></div></section>
+
+<section class="slide stars"><div class="slide-content"><p class="k reveal">Meu primeiro pedido pra IA</p><blockquote class="reveal">“Entenda a estrutura dessas aulas para que possamos replicar […] <span class="gold">Me faça mais perguntas</span> para entendermos juntos.”</blockquote><p class="reveal soft">Mandei 7 aulas de exemplo junto (e deixei ela me perguntar).</p></div></section>
+
+<section class="slide"><div class="slide-content"><h2 class="reveal">Como foi, na real</h2><div class="steps reveal" style="--n:4"><div><span class="k">15/04</span><h3>Comecei</h3><p class="small">7 aulas de exemplo viraram um passo a passo pra criar outras</p></div><div style="--c:var(--mint)"><span class="k mint">16/04</span><h3>POC</h3><p class="small">13 aulas, usando conteúdo que a gente já tinha</p></div><div style="--c:var(--red)"><span class="k red">28/04</span><h3>Travei</h3><p class="small">Um monte de coisa pronta e eu sem saber pra onde ir</p></div><div><span class="k">13/05</span><h3>Time</h3><p class="small">Escrevi o manual pra outras pessoas usarem</p></div></div><p class="reveal soft">O produto mesmo levou meses: empresa grande, conteúdo denso e a gente lendo TODAS as aulas.</p></div></section>
+
+<section class="slide stars"><div class="slide-content"><p class="k reveal">28 de abril</p><blockquote class="reveal">“Estou me sentindo <span class="red">preso</span>, sem saber o próximo passo […] está tudo embaralhado na minha mente.”</blockquote><p class="reveal soft">Escrevi isso pra IA, no meio do projeto.</p></div></section>
+
+<section class="slide"><div class="slide-content"><h2 class="reveal">Eu tinha 8 temas. Saí da conversa com 4 cursos.</h2><div class="steps reveal" style="--n:4;align-items:end"><div style="padding-bottom:2vh"><h3>Entenda</h3><p class="small">o que é IA</p></div><div style="padding-bottom:9vh"><h3>Use</h3><p class="small">no seu trabalho</p></div><div style="padding-bottom:16vh"><h3>Delegue</h3><p class="small">tarefas inteiras</p></div><div style="padding-bottom:23vh;--c:var(--mint)"><h3 class="mint">Automatize</h3><p class="small">sem programar</p></div></div><p class="reveal soft">Ela perguntou, propôs, e a gente foi ajustando junto.</p></div></section>
+
+<section class="slide"><div class="slide-content"><h2 class="reveal">A IA achou 15 problemas numa aula</h2><div class="cols reveal" style="--n:3"><div class="px" style="--c:var(--mint)"><h3 class="mint">Corrigi</h3><p>1, 5, 6, 7, 8, 13</p></div><div class="px" style="--c:var(--red)"><h3 class="red">Ignorei</h3><p>2, 3, 9, 10, 11, 12, 14, 15</p></div><div class="px" style="--c:var(--gold)"><h3 class="gold">Melhorei</h3><p>4, com exercício prático</p></div></div><p class="reveal soft">Ignorei 8 dos 15 (e tá tudo bem).</p></div></section>
+
+<section class="slide"><div class="slide-content"><h2 class="reveal">Aí a gente mostrou pros alunos</h2><div class="cols reveal"><div class="px" style="--c:var(--mint)"><p class="k mint">Público novo</p><h3>Mais de 30 avaliações. Só 1 não deu nota máxima.</h3><p class="soft">(a plataforma não funcionou bem na hora que ela precisava)</p></div><div class="px" style="--c:var(--red)"><p class="k red">Nosso público de devs</p><h3>Rejeição alta.</h3><p class="soft">A galera conhecia a gente pela prática em vídeo. E queria vídeo.</p></div></div></div></section>
+
+<section class="slide stars"><div class="slide-content"><h1 class="reveal">Bom <span class="gold">pra quem??</span></h1><p class="reveal">O mesmo FluentIA levou quase só nota máxima de uma turma e foi rejeitado pela outra.</p><p class="reveal soft">E você, vai mostrar a sua primeira versão pra quem?</p></div></section>
+
+<section class="slide"><div class="slide-content"><h2 class="reveal">O que veio depois do FluentIA</h2><div class="cols reveal" style="--n:3"><div class="px" style="--c:var(--gold)"><div class="ico" style="--x:0;--y:50%"></div><h3>Agentes que criam conteúdo</h3></div><div class="px" style="--c:var(--mint)"><div class="ico" style="--x:50%;--y:100%"></div><h3>Assistentes pra alunos</h3></div><div class="px" style="--c:var(--gold)"><div class="ico" style="--x:0;--y:100%"></div><h3>Assistentes pra professores de escolas</h3></div></div><p class="reveal">Eu era educador. Hoje lidero <span class="gold">uma equipe pequena</span> na Digital House, fazendo isso aí.</p></div></section>
+
+<section class="slide"><div class="slide-content"><h2 class="reveal">O que eu uso no dia a dia</h2><div class="cols reveal" style="--n:3"><div class="px"><div class="ico" style="--x:50%;--y:100%"></div><h3>Superpowers</h3><p>Faz a IA me perguntar um monte de coisa antes de sair codando</p></div><div class="px"><div class="ico" style="--x:100%;--y:0"></div><h3>Ponytail</h3><p>Segura a IA pra ela não inventar coisa demais</p></div><div class="px"><div class="ico" style="--x:0;--y:50%"></div><h3>Minhas skills</h3><p>Tudo que eu cansei de explicar toda vez</p></div></div></div></section>
+
+<section class="slide"><div class="slide-content"><h2 class="reveal">Superpowers: o caminho que a IA segue</h2><div class="steps reveal" style="--n:5"><div><h3>Pergunta</h3><p class="small">Me entrevista antes de tudo</p></div><div><h3>Planeja</h3><p class="small">Em passos pequenos, e eu aprovo</p></div><div><h3>Testa</h3><p class="small">Combina antes o que é “funcionar”</p></div><div><h3>Constrói</h3><p class="small">Um passo por vez</p></div><div style="--c:var(--mint)"><h3>Revisa</h3><p class="small">Mostra funcionando antes de dizer “pronto”</p></div></div><p class="reveal soft">Sem um processo, cada conversa com a IA sai de um jeito.</p></div></section>
+
+<section class="slide"><div class="slide-content"><h2 class="reveal">Ponytail: as perguntas antes de escrever código</h2><ol class="reveal"><li><h3>Isso precisa existir?</h3></li><li><h3>Já existe no projeto?</h3></li><li><h3>Uma ferramenta pronta resolve?</h3></li><li><h3>Só aí escreve. E o mínimo que funciona.</h3></li></ol><p class="reveal soft">A IA ama construir coisa que ninguém pediu 😅</p></div></section>
+
+<section class="slide stars"><div class="slide-content"><h2 class="reveal">Umas coisas que aprendi apanhando</h2><ul class="reveal"><li><span><b class="gold">Contexto:</b> a IA só sabe o que eu mostrei pra ela.</span></li><li><span><b class="gold">Conversa longa:</b> ela se perde. Peço um resumo e abro outra.</span></li><li><span><b class="gold">Uma mudança por vez:</b> se quebrar, eu sei onde foi.</span></li><li><span><b class="gold">“Tá pronto!”:</b> só acredito depois que vi funcionando.</span></li></ul><p class="reveal soft">Mais de 20 anos nessa profissão e eu ainda tô aprendendo isso aqui.</p></div></section>
+
+<section class="slide"><div class="slide-content"><h2 class="reveal">Como eu dividiria os seus 2 dias</h2><div class="cols reveal" style="--n:3"><div class="px" style="--c:var(--gold)"><p class="k">Dia 1 · manhã</p><h3>Alguém quer?</h3><p class="soft">Conversa com quem tem a dor. Ainda sem app nenhum.</p></div><div class="px" style="--c:var(--gold)"><p class="k">Dia 1 · tarde</p><h3>Dá pra fazer?</h3><p class="soft">Sai a POC. Pode ser feia e com dado de mentira.</p></div><div class="px" style="--c:var(--mint)"><p class="k mint">Dia 2</p><h3>Tá no ar</h3><p class="soft">Sai o MVP. Gente de verdade usando sem você explicar.</p></div></div><p class="reveal">Não coube em 2 dias?? <span class="gold">Corta mais.</span></p></div></section>
+
+<section class="slide"><div class="slide-content"><h2 class="reveal"><span class="gold">Dia 1:</span> alguém quer? dá pra fazer?</h2><ol class="reveal"><li><span><b>Fale com 5 pessoas</b> que têm essa dor. Como elas resolvem hoje?</span></li><li><span><b>Deixe a IA te entrevistar</b> e junte 2 ou 3 referências.</span></li><li><span><b>Desenhe um caminho,</b> do começo ao fim. No FluentIA: abrir a aula, ler, mexer, concluir.</span></li><li><span><b>Construa só esse caminho.</b> Login, painel e configurações ficam pra depois.</span></li></ol><p class="reveal mint">Ninguém tem essa dor? Troca a ideia antes de construir.</p></div></section>
+
+<section class="slide"><div class="slide-content"><h2 class="reveal"><span class="mint">Dia 2:</span> no ar, com gente usando</h2><ol class="reveal" style="--c:var(--mint)"><li><span><b>Publique</b> e teste o link no celular.</span></li><li><span><b>Chame aquelas 5 pessoas pra usar.</b> E fique quieto olhando (é difícil, eu sei).</span></li><li><span><b>Corrija só o que travou</b> mais de uma pessoa.</span></li><li><span><b>Fale o preço:</b> “custa tanto, quer?” Se a pessoa só elogiar, desconfia.</span></li></ol><p class="reveal gold">No fim do dia você decide: segue, muda o público ou larga.</p></div></section>
+
+<section class="slide"><div class="slide-content"><h2 class="reveal">Copia esse primeiro pedido</h2><div class="px prompt reveal" id="pedido" style="--c:var(--gold)"><p>Quero criar um app para <b>[quem]</b>, que toda semana sofre com <b>[dor]</b>. Falei com <b>[quantas]</b> pessoas e ouvi <b>[o que disseram]</b>.</p><p>Hoje a pessoa <b>[como resolve hoje]</b>. Quero que ela consiga <b>[resultado]</b>.</p><p>Referências de que gosto: <b>[2 ou 3 links e o motivo]</b>.</p><p>A primeira versão precisa caber em 2 dias e ter um único caminho completo, do começo ao fim. Me ajude a cortar o resto.</p><p>Antes de construir, me entreviste: uma pergunta por vez. Depois, mostre um plano simples e espere minha aprovação.</p></div><button class="copy reveal" id="copy">Copiar pedido</button></div></section>
+
+<section class="slide end"><div class="slide-content"><h1 class="reveal">Manda o primeiro pedido hoje!</h1><p class="reveal">E depois me marca no X com o que você colocou no ar 👊🏽</p><p class="reveal gold">@maykbrito</p></div></section>
+
+<div id="bar"></div><div id="num"></div>
+<script>
+/* === NAVIGATION: arrows, space, PageUp/PageDown (clicker), Home/End, F for fullscreen === */
+const S=[...document.querySelectorAll('.slide')];let i=0;
+const show=n=>{i=n;document.getElementById('bar').style.width=(n+1)/S.length*100+'%';document.getElementById('num').textContent=(n+1)+'/'+S.length;history.replaceState(null,'','#'+(n+1))};
+const go=n=>{n=Math.max(0,Math.min(S.length-1,n));S[n].scrollIntoView({behavior:'instant'});S[n].classList.add('visible');show(n)};
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');show(S.indexOf(e.target))}}),{threshold:.55});S.forEach(s=>io.observe(s));
+addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.key===' '||e.key==='Enter'))return;const k=e.key;
+if(['ArrowRight','ArrowDown','PageDown',' '].includes(k)){e.preventDefault();go(i+1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();go(i-1)}
+else if(k==='Home')go(0);else if(k==='End')go(S.length-1);else if(k==='f'||k==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}});
+document.getElementById('copy').onclick=async e=>{const t=[...document.querySelectorAll('#pedido p')].map(p=>p.textContent).join('\n\n');try{await navigator.clipboard.writeText(t);e.target.textContent='Copiado'}catch{const r=document.createRange();r.selectNodeContents(document.getElementById('pedido'));getSelection().removeAllRanges();getSelection().addRange(r);e.target.textContent='Selecionado: use Cmd+C'}};
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body></html>
