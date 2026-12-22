@@ -15,7 +15,7 @@ One HTML file per deck: no build, no libraries. The brand changes for each event
 
 ## 1. Understand the talk
 
-Ask only for what you were not told, one question at a time:
+Ask only for what you were not told, one question at a time. If the user already approved the list of slides, go to step 3.
 
 1. Who is in the audience, and what should they do when they leave?
 2. How long is the talk, and how much of it is questions?
@@ -52,8 +52,8 @@ If it does not fit, split the slide. Do not shrink the font.
 
 1. Copy `template.html` to the deck's `index.html`. Put images in `assets/` and fonts in `fonts/`, beside it.
 2. Set `lang`, `<title>` and the text of the interface (`aria-label`, copy button).
-3. Edit the `BRAND` block. The names `--gold`, `--mint` and `--red` are roles: main accent, positive, negative. Any color can go in them.
-4. Download the fonts as `.woff2`, so the deck works offline.
+3. Edit the `BRAND` block. The names `--gold`, `--mint` and `--red` are roles: main accent, positive, negative. Any color can go in them. If the brand has fewer colors, repeat the main accent and let the text carry the difference.
+4. Download the fonts as `.woff2`, so the deck works offline. If the brand uses system fonts, just name them in `--font` and `--font-accent`.
 5. Copy the layouts you need and delete the others.
 6. Leave the `ENGINE` block and the script alone, unless the user asks for a new behavior.
 
@@ -80,9 +80,12 @@ Do not add spins, bounces on text, typing effects, or motion that makes the audi
 
 ## 5. Check
 
-Serve the folder (`python3 -m http.server` inside it), open the deck, and run the whole `check.js` in the page. It must return `ok: true`. Then:
+Serve the folder (`python3 -m http.server` inside it), open the deck, and run the whole `check.js` in the page. It must return `ok: true`. Any browser tool with an `evaluate()` works (Playwright, a browser MCP). If you have none, ask the user to paste the file in the browser console, and say clearly that the check has not been run.
+
+Then:
 
 - Take a screenshot of **every** slide and look at it. The check does not see bad contrast, text over art or an ugly line break.
+- Contrast: at least 4.5:1 for normal text, 3:1 for large text (24px and up). Check each accent color against `--bg` and `--panel`, because the small labels (`.k`) use them.
 - Go through the deck once with the arrow keys, with motion on.
 - Test the copy button, if there is one.
 - Read all the text again, looking for private data and for claims the user did not confirm.
